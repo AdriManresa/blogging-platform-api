@@ -47,4 +47,8 @@ public class PostController {
         postService.deletePost(id);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/search")
+    public ResponseEntity<List<PostResponse>> searchPosts(@RequestParam String title) {
+        return ResponseEntity.ok(postService.searchPostsByTitle(title));
+    }
 }

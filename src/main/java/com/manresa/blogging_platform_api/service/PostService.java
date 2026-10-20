@@ -8,6 +8,9 @@ import com.manresa.blogging_platform_api.entity.User;
 import com.manresa.blogging_platform_api.repository.CategoryRepository;
 import com.manresa.blogging_platform_api.repository.PostRepository;
 import com.manresa.blogging_platform_api.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -61,8 +64,15 @@ public class PostService {
                 .build();
     }
 
-    public List<PostResponse> getAllPosts() {
-        return postRepository.findAll().stream()
+    public List<PostResponse> getAllPosts(int pageNo, int pageSize) { // <-- 1. Agregamos parámetros
+        // Armamos el ticket
+        Pageable pageable = PageRequest.of(pageNo, pageSize);
+
+        // Buscamos con el ticket
+        Page<Post> posts = postRepository.findAll(pageable);
+
+        // Devolvemos el contenido de esa página ya transformado
+        return posts.getContent().stream() // <-- 2 y 3. Usamos la página en vez de buscar todo de nuevo
                 .map(post -> PostResponse.builder()
                         .id(post.getId())
                         .title(post.getTitle())
@@ -116,5 +126,21 @@ public class PostService {
                 .orElseThrow(() -> new RuntimeException("Post no encontrado"));
 
         postRepository.delete(post);
+    }
+    public List<PostResponse> searchPostsByTitle(String title) {
+        List<Post> posts = postRepository.findByTitleContainingIgnoreCase(title);
+
+        return posts.stream()
+                .map(post -> PostResponse.builder()
+                        .id(post.getId())
+                        .title(post.getTitle())
+                        .content(post.getContent())
+                        .categoryName(post.getCategory().getName())
+                        .authorUsername(post.getAuthor().getUsername())
+                        .tags(post.getTags())
+                        .createdAt(post.getCreatedAt())
+                        .updatedAt(post.getUpdatedAt())
+                        .build())
+                .toList();
     }
 }
