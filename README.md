@@ -81,3 +81,54 @@ Endpoints principales
     POST /api/posts — Creación de un escrito o borrador (requiere ROLE_ADMIN)
 
     POST /api/categories — Creación de categoría (requiere ROLE_ADMIN)
+
+    ## Ejemplos de uso
+
+### Crear un escrito o borrador (`POST /api/posts`)
+
+**Request:**
+```json
+{
+    "title": "Anotaciones: Sombras bajo la ciudad de neón",
+    "content": "Idea principal: El protagonista encuentra un artefacto antiguo...",
+    "categoryId": 1,
+    "isPublished": false
+}
+```
+
+**Response (`201 Created`):**
+```json
+{
+    "id": 1,
+    "title": "Anotaciones: Sombras bajo la ciudad de neón",
+    "content": "Idea principal: El protagonista encuentra un artefacto antiguo...",
+    "categoryName": "Terror Cósmico",
+    "authorUsername": "adri",
+    "published": false,
+    "createdAt": "2026-11-13T17:48:40.70287",
+    "updatedAt": "2026-11-13T17:48:40.702899"
+}
+```
+## Modelo de datos
+
+```mermaid
+erDiagram
+    USER ||--o{ POST : writes
+    CATEGORY ||--o{ POST : contains
+    POST ||--o{ COMMENT : has
+    USER ||--o{ COMMENT : posts
+
+    USER {
+        Long id
+        String username
+        String email
+        Role role
+    }
+
+    POST {
+        Long id
+        String title
+        String content
+        Boolean isPublished
+    }
+```
