@@ -14,4 +14,10 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     Page<Post> findByCategoryId(Long categoryId, Pageable pageable);
 
     List<Post> findByTitleContainingIgnoreCase(String title);
+
+    // Para el público: trae solo los publicados y mantiene la paginación
+    Page<Post> findByIsPublishedTrue(Pageable pageable);
+
+    // Para tu panel privado: trae solo los borradores
+    Page<Post> findByIsPublishedFalse(Pageable pageable);
 }

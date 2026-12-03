@@ -4,9 +4,11 @@ import com.manresa.blogging_platform_api.dto.post.PostRequest;
 import com.manresa.blogging_platform_api.dto.post.PostResponse;
 import com.manresa.blogging_platform_api.service.PostService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -26,10 +28,11 @@ public class PostController {
         //Devolvemos la respuesta al cliente con un código 201 (Creado)
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+
     @GetMapping
-    public ResponseEntity<List<PostResponse>> getAllPosts(
-            @RequestParam(value = "pageNo", defaultValue = "0", required = false) int pageNo,
-            @RequestParam(value = "pageSize", defaultValue = "10", required = false) int pageSize
+    public ResponseEntity<Page<PostResponse>> getAllPosts(@RequestParam(value = "pageNo", defaultValue = "0", required = false) int pageNo,
+                                                           @RequestParam(value = "pageSize", defaultValue = "10", required = false) int pageSize
     ) {
         // Le pasamos al servicio los números que atrapamos de la URL (o los de defecto)
         return ResponseEntity.ok(postService.getAllPosts(pageNo, pageSize));
@@ -50,5 +53,9 @@ public class PostController {
     @GetMapping("/search")
     public ResponseEntity<List<PostResponse>> searchPosts(@RequestParam String title) {
         return ResponseEntity.ok(postService.searchPostsByTitle(title));
+    }
+    @GetMapping("/drafts")
+    public ResponseEntity<Page<PostResponse>> getDrafts(Pageable pageable) {
+        return ResponseEntity.ok(postService.getDrafts(pageable));
     }
 }

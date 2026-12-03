@@ -61,29 +61,28 @@ public class PostService {
                 .tags(savedPost.getTags())
                 .createdAt(savedPost.getCreatedAt())
                 .updatedAt(savedPost.getUpdatedAt())
+                .isPublished(request.isPublished())
                 .build();
     }
 
-    public List<PostResponse> getAllPosts(int pageNo, int pageSize) { // <-- 1. Agregamos parámetros
-        // Armamos el ticket
-        Pageable pageable = PageRequest.of(pageNo, pageSize);
+    public Page<PostResponse> getAllPosts(int page, int size) {
+        // 1. Fabricamos el objeto 'pageable' usando los números que llegan del controlador
+        Pageable pageable = PageRequest.of(page, size);
 
-        // Buscamos con el ticket
-        Page<Post> posts = postRepository.findAll(pageable);
+        // 2. Ahora sí, le pasamos esa variable a tu nuevo método
+        Page<Post> posts = postRepository.findByIsPublishedTrue(pageable);
 
-        // Devolvemos el contenido de esa página ya transformado
-        return posts.getContent().stream() // <-- 2 y 3. Usamos la página en vez de buscar todo de nuevo
-                .map(post -> PostResponse.builder()
-                        .id(post.getId())
-                        .title(post.getTitle())
-                        .content(post.getContent())
-                        .categoryName(post.getCategory().getName())
-                        .authorUsername(post.getAuthor().getUsername())
-                        .tags(post.getTags())
-                        .createdAt(post.getCreatedAt())
-                        .updatedAt(post.getUpdatedAt())
-                        .build())
-                .toList();
+        // 3. Convertimos la página de entidades a página de DTOs (cajas de salida)
+        return posts.map(post -> PostResponse.builder()
+                .id(post.getId())
+                .title(post.getTitle())
+                .content(post.getContent())
+                .categoryName(post.getCategory().getName())
+                .authorUsername(post.getAuthor().getUsername())
+                .isPublished(post.isPublished()) // Asegurarnos de mapear este campo
+                .createdAt(post.getCreatedAt())
+                .updatedAt(post.getUpdatedAt())
+                .build());
     }
 
     public PostResponse getPostById(Long id) {
@@ -142,5 +141,21 @@ public class PostService {
                         .updatedAt(post.getUpdatedAt())
                         .build())
                 .toList();
+    }
+    public Page<PostResponse> getDrafts(Pageable pageable) {
+        // 1. Llamamos al repositorio pasándole el pageable para que devuelva una Page
+        Page<Post> draftsPage = postRepository.findByIsPublishedFalse(pageable);
+
+        // 2. Mapeamos directamente la Page utilizando .map() en lugar de .stream().toList()
+        return draftsPage.map(post -> PostResponse.builder()
+                .id(post.getId())
+                .title(post.getTitle())
+                .content(post.getContent())
+                .categoryName(post.getCategory().getName())
+                .authorUsername(post.getAuthor().getUsername())
+                .isPublished(post.isPublished())
+                .createdAt(post.getCreatedAt())
+                .updatedAt(post.getUpdatedAt())
+                .build());
     }
 }

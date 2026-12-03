@@ -15,6 +15,7 @@ public class PostResponse {
     private String categoryName;
     private String authorUsername;
     private List<String> tags;
+    private boolean isPublished;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

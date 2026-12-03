@@ -21,4 +21,5 @@ public class PostRequest {
     private Long categoryId;
 
     private List<String> tags;
+    private boolean isPublished;
 }
