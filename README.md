@@ -33,3 +33,51 @@ src/main/java/com/manresa/blogging_platform_api/
 ├── exception/       # Excepciones personalizadas y GlobalExceptionHandler
 ├── repository/      # Interfaces JpaRepository y consultas derivadas
 └── service/         # Lógica de negocio y mapeo a DTOs
+```
+Configuración y ejecución local
+1. Base de datos PostgreSQL
+
+Creá la base de datos en PostgreSQL (por ejemplo blogging_db):
+SQL
+
+CREATE DATABASE blogging_db;
+
+2. Variables de entorno
+
+Configurá las variables necesarias antes de arrancar la aplicación (o definilas en tu entorno/IDE):
+
+    DB_URL — Ej.: jdbc:postgresql://localhost:5432/blogging_db
+
+    DB_USERNAME — Usuario de PostgreSQL
+
+    DB_PASSWORD — Contraseña de PostgreSQL
+
+    JWT_SECRET — Clave secreta para firmar los tokens JWT
+
+3. Levantar el proyecto
+
+Desde la raíz del repositorio con Maven:
+Bash
+
+./mvnw spring-boot:run
+
+(O ejecutando BloggingPlatformApiApplication directamente desde IntelliJ IDEA).
+Endpoints principales
+
+    Ajustá los prefijos si tu controlador usa otra ruta base.
+
+    POST /api/auth/register — Registro de usuario
+
+    POST /api/auth/login — Autenticación y obtención de token JWT
+
+    GET /api/posts — Listado paginado de escritos publicados
+
+    GET /api/posts/{id} — Detalle de un escrito por ID
+
+    GET /api/posts/search?title=... — Búsqueda de escritos por título
+
+    GET /api/posts/drafts — Listado paginado de borradores (requiere token con ROLE_ADMIN)
+
+    POST /api/posts — Creación de un escrito o borrador (requiere ROLE_ADMIN)
+
+    POST /api/categories — Creación de categoría (requiere ROLE_ADMIN)
