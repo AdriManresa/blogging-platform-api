@@ -108,6 +108,9 @@ Endpoints principales
     "createdAt": "2026-11-13T17:48:40.70287",
     "updatedAt": "2026-11-13T17:48:40.702899"
 }
+## Pruebas de la API
+
+El proyecto incluye soporte para pruebas desde **Postman**. Podés importar las peticiones configurando la variable de entorno `{{token}}` con el Bearer Token obtenido en `/api/auth/login`.
 ```
 ## Modelo de datos
 
