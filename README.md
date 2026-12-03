@@ -40,7 +40,7 @@ Configuración y ejecución local
 Creá la base de datos en PostgreSQL (por ejemplo blogging_db):
 SQL
 
-CREATE DATABASE blogging_db;
+`CREATE DATABASE blogging_db;`
 
 2. Variables de entorno
 
