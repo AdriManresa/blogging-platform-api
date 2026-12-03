@@ -1,0 +1,35 @@
+# Blogging Platform API — Literary Portfolio Backend
+
+API REST desarrollada con **Java** y **Spring Boot** orientada a la gestión de una plataforma personal y portfolio de escritos literarios, relatos y borradores de trabajo, con autenticación mediante **JWT**, control de roles, búsqueda por título, paginación y manejo global de excepciones.
+
+## Funcionalidades principales
+
+- **Autenticación y autorización con JWT:** Registro e inicio de sesión de usuarios, con protección de rutas administrativas (`ROLE_ADMIN`).
+- **Gestión de publicaciones y borradores (`isPublished`):**
+  - Endpoints públicos paginados para consultar escritos publicados (`isPublished = true`).
+  - Endpoints protegidos para gestionar borradores y anotaciones en proceso (`isPublished = false`).
+- **Búsqueda por título:** Consulta de escritos filtrando por coincidencia parcial en el título sin distinguir mayúsculas ni minúsculas.
+- **Gestión de categorías:** Asociación de relatos y borradores a categorías temáticas.
+- **Paginación:** Soporte nativo de `Pageable` (`page`, `size`, `sort`) en los listados.
+- **Manejo global de excepciones:** Respuestas de error consistentes en formato JSON mediante `@RestControllerAdvice` y DTO `ErrorResponse` (incluyendo errores de validación, recursos no encontrados y violaciones de restricciones/reglas).
+
+## Stack tecnológico
+
+- **Lenguaje:** Java
+- **Framework:** Spring Boot (Spring Web, Spring Data JPA, Spring Security)
+- **Seguridad:** JSON Web Tokens (JWT)
+- **Base de datos:** PostgreSQL
+- **Build & dependencias:** Maven
+- **Pruebas de API:** Postman
+
+## Estructura general del proyecto
+
+```text
+src/main/java/com/manresa/blogging_platform_api/
+├── config/          # Configuración de seguridad, filtros JWT y beans
+├── controller/      # Controladores REST (Auth, Category, Comment, Post)
+├── dto/             # Objetos de transferencia (Request, Response, ErrorResponse)
+├── entity/          # Entidades JPA y enums de dominio (Role, etc.)
+├── exception/       # Excepciones personalizadas y GlobalExceptionHandler
+├── repository/      # Interfaces JpaRepository y consultas derivadas
+└── service/         # Lógica de negocio y mapeo a DTOs
